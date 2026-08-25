@@ -1,0 +1,34 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ipynb_checkpoints
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Large experimental outputs (keep explicit model checkpoints tracked if intended)
+results/
+outputs/
+*.bam
+*.sam
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+
+# Large model weights: publish via GitHub Releases / LFS (exceed GitHub 100MB limit)
+models/*.pt
+**/checkpoint_epoch_*.pt
+**/latest_checkpoint.pt

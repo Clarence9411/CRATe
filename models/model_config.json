@@ -1,0 +1,60 @@
+{
+  "model_name": "chimGrinder",
+  "paper_parameter_count_millions": 103.4,
+  "hidden_dim": 768,
+  "num_layers": 6,
+  "layer_pattern": "Hyena-Attention alternating (H-A-H-A-H-A)",
+  "num_attention_heads": 12,
+  "hyena_kernel_sizes": [3, 7, 15],
+  "max_context_length": 512,
+  "finetune_window_nt": 100,
+  "finetune_tokens_with_junc": 101,
+  "vocab": ["A", "T", "C", "G", "N", "H"],
+  "classifier": "mean_pool_then_mlp_2class",
+  "weights_release_policy": {
+    "include": [
+      "MLM final weights (prefer 6-layer package at ~103M scale)",
+      "Fine-tuned best checkpoint selected by validation F1"
+    ],
+    "exclude": [
+      "MLM checkpoint_epoch_*.pt",
+      "MLM latest_checkpoint.pt",
+      "Fine-tune intermediate checkpoint_epoch_*.pt"
+    ]
+  },
+  "pretraining": {
+    "objective": "MLM",
+    "corpus_sequences": 60000000,
+    "junction_proximal_sequences": 30000000,
+    "linear_transcript_sequences": 30000000,
+    "libraries": 510,
+    "mask_rate": 0.15,
+    "epochs": 10,
+    "global_batch_size": 2048,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "peak_learning_rate": 1e-4,
+    "warmup_steps": 5000,
+    "scheduler": "linear_warmup_cosine_decay"
+  },
+  "finetuning": {
+    "objective": "nnPU",
+    "class_prior_pi": 0.01,
+    "adapter": "Methods mention LoRA; released code is nnPU without LoRA/peft",
+    "positives_after_qc": 8164,
+    "positives_collected_before_qc": 11500,
+    "unlabeled": 816400,
+    "positive_unlabeled_ratio": "1:100",
+    "split": "8:1:1",
+    "peak_learning_rate": 2e-5,
+    "batch_size": 128,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "scheduler": "cosine_annealing",
+    "selection": "highest_validation_F1"
+  },
+  "notes": [
+    "A larger MLM dump may contain more than six encoder layers; the selected filter scale is ~103.4M (six layers + head).",
+    "Publish only final MLM and fine-tuned best weights, not epoch breakpoints."
+  ]
+}
