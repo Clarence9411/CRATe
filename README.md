@@ -90,7 +90,7 @@ Edit the genome paths in `scripts/batch_crate.py` (`GENOME_REFS`) before using `
 | Flag | Meaning |
 |------|---------|
 | `--model PATH` | Custom chimGrinder `.pt` (default: auto-resolved under `models/`) |
-| `--no-ml` | Skip ML filtering |
+| `--no-ml` | Skip chimGrinder filtering |
 | `--dutp` | Strand-specific (dUTP) libraries |
 | `--fast` | Breakpoint detection only |
 | `-t N` | Threads (default: 8) |
